@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Taomly",
+    "NSLocationWhenInUseUsageDescription": "Taomly uses your location to show home cooks near you and to fill in your delivery address.",
+    "NSPhotoLibraryUsageDescription": "Taomly needs access to your photos so you can add a profile picture and photos of dishes and reviews.",
+    "NSCameraUsageDescription": "Taomly uses the camera so you can take photos of your dishes, your kitchen and the food you received."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Taomly",
+    "NSLocationWhenInUseUsageDescription": "Yaqin atrofdagi oshpazlarni ko‘rsatish va yetkazib berish manzilingizni aniqlash uchun joylashuvingizdan foydalanamiz.",
+    "NSPhotoLibraryUsageDescription": "Profil rasmi, taom va sharh rasmlarini qo‘shishingiz uchun rasmlaringizga ruxsat kerak.",
+    "NSCameraUsageDescription": "Taomlaringiz, oshxonangiz va olgan taomingizni suratga olishingiz uchun kameradan foydalanamiz."
+  }
+}

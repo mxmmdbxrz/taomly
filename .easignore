@@ -1,0 +1,38 @@
+# What EAS Build uploads from this repository (it replaces .gitignore for EAS).
+# Only the mobile app and the shared packages are needed on the build server.
+
+# --- same as .gitignore ---
+node_modules/
+.turbo/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.expo/
+apps/mobile/.expo/
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+GoogleService-Info.plist
+service-account*.json
+*.tsbuildinfo
+
+# --- not needed to build the phone app ---
+apps/web/
+supabase/
+docs/
+scripts/
+.github/
+.claude/
+
+# google-services.json (Firebase, Android push) IS uploaded when it exists in apps/mobile:
+# app.config.ts reads it at build time. It holds no secret that isn't already inside the app.

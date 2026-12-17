@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Taomly",
+    "NSLocationWhenInUseUsageDescription": "Мы используем геолокацию, чтобы показать поваров рядом с вами и заполнить адрес доставки.",
+    "NSPhotoLibraryUsageDescription": "Доступ к фото нужен, чтобы вы могли добавить фото профиля, блюд и отзывов.",
+    "NSCameraUsageDescription": "Камера нужна, чтобы вы могли сфотографировать свои блюда, кухню и полученную еду."
+  }
+}
