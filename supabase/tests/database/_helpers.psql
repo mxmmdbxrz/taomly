@@ -1,0 +1,103 @@
+-- Shared helpers for pgTAP tests. Included at the top of each test file with
+--   \ir _helpers.psql
+-- Everything runs inside the test file's transaction and is rolled back.
+-- (The .psql extension keeps `supabase test db` from running this as a test.)
+
+create extension if not exists pgtap with schema extensions;
+set search_path = public, extensions;
+
+create schema tests;
+grant usage on schema tests to anon, authenticated;
+
+create table tests.users (name text primary key, id uuid not null);
+grant select on tests.users to anon, authenticated;
+
+-- Creates an auth user (the signup trigger creates the profile) and remembers it by name.
+create function tests.create_user(p_name text, p_phone text default null)
+returns uuid language plpgsql as $$
+declare
+  v_id uuid := gen_random_uuid();
+begin
+  insert into auth.users (id, phone, aud, role, raw_user_meta_data)
+  values (v_id, coalesce(p_phone, '9989' || lpad((floor(random() * 1e8))::bigint::text, 8, '0')),
+          'authenticated', 'authenticated', '{}'::jsonb);
+  insert into tests.users values (p_name, v_id);
+  return v_id;
+end;
+$$;
+
+create function tests.id(p_name text)
+returns uuid language sql stable as $$
+  select id from tests.users where name = p_name;
+$$;
+grant execute on function tests.id(text) to anon, authenticated;
+
+-- Act as a signed-in user (role + JWT claims, like PostgREST does).
+create function tests.login(p_name text)
+returns void language plpgsql as $$
+begin
+  perform set_config('role', 'authenticated', true);
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', tests.id(p_name), 'role', 'authenticated')::text, true);
+end;
+$$;
+
+-- Act as a visitor who is not logged in.
+create function tests.login_anon()
+returns void language plpgsql as $$
+begin
+  perform set_config('role', 'anon', true);
+  perform set_config('request.jwt.claims', json_build_object('role', 'anon')::text, true);
+end;
+$$;
+grant execute on function tests.login(text), tests.login_anon() to anon, authenticated;
+-- To go back to the superuser between steps, use:  reset role;
+
+create function tests.make_admin(p_name text)
+returns void language sql as $$
+  insert into public.admins (user_id) values (tests.id(p_name));
+$$;
+
+-- A cook with status p_status, plus private address and one dish. Returns the dish id.
+create function tests.make_cook(p_name text, p_status public.cook_status default 'approved')
+returns uuid language plpgsql as $$
+declare
+  v_cook uuid := tests.id(p_name);
+  v_dish uuid;
+begin
+  insert into public.cooks (id, display_name, district_id, public_lat, public_lng, status)
+  values (v_cook, 'Cook ' || p_name, (select min(id) from public.districts), 41.30, 69.24, p_status);
+  insert into public.cook_private (cook_id, address_line, lat, lng)
+  values (v_cook, 'Secret street 1', 41.301, 69.241);
+  insert into public.dishes (cook_id, category_id, name, allergens, price)
+  values (v_cook, (select min(id) from public.categories), 'Plov of ' || p_name, '{}', 40000)
+  returning id into v_dish;
+  return v_dish;
+end;
+$$;
+
+-- An order with consistent money: 40 000 subtotal, 10% commission.
+create function tests.make_order(
+  p_buyer text, p_cook text,
+  p_status public.order_status default 'placed',
+  p_method public.pay_method default 'cash',
+  p_fulfillment public.fulfillment default 'pickup'
+) returns uuid language plpgsql as $$
+declare
+  v_id uuid;
+begin
+  insert into public.orders (
+    code, buyer_id, cook_id, idempotency_key, status, fulfillment, delivery_address,
+    slot_start, slot_end, subtotal, delivery_fee, total, commission_bps, commission_amount,
+    cook_earnings, payment_method, payment_status
+  ) values (
+    upper(substr(md5(random()::text), 1, 6)), tests.id(p_buyer), tests.id(p_cook), gen_random_uuid(),
+    p_status, p_fulfillment,
+    case when p_fulfillment = 'delivery' then '{"line":"Chilonzor 9","lat":41.28,"lng":69.20}'::jsonb end,
+    now() + interval '1 hour', now() + interval '90 minutes',
+    40000, 0, 40000, 1000, 4000, 36000,
+    p_method, (case when p_method = 'cash' then 'unpaid' else 'paid' end)::public.pay_status
+  ) returning id into v_id;
+  return v_id;
+end;
+$$;
