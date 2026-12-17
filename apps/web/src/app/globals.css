@@ -1,0 +1,81 @@
+/* Taomly web: same palette as the app (apps/mobile/src/ui/theme.ts). */
+:root {
+  --plum: #762157;
+  --plum-dark: #5a1842;
+  --pink: #d983b6;
+  --blush: #f1d7e8;
+  --blush-soft: #fbeff6;
+  --ink: #231f20;
+  --muted: #6b6468;
+  --border: #eae3e7;
+  --bg: #fbf8fa;
+  --surface: #ffffff;
+  --surface-alt: #f4eff2;
+  --green: #067954;
+  --green-soft: #ddf1e2;
+  --red: #b42318;
+  --red-soft: #fde7e9;
+  --amber: #8a4b00;
+  --amber-soft: #fdf1dc;
+  --radius: 16px;
+  --shadow: 0 4px 14px rgba(59, 18, 48, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--plum); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+.serif { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid transparent;
+  font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none;
+  background: var(--plum); color: #fff; white-space: nowrap;
+}
+.btn:hover { background: var(--plum-dark); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.secondary { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+.btn.secondary:hover { background: var(--surface-alt); }
+.btn.soft { background: var(--blush); color: var(--plum); }
+.btn.soft:hover { background: var(--pink); }
+.btn.danger { background: var(--red); }
+.btn.danger:hover { opacity: 0.85; }
+.btn.ghost { background: transparent; color: var(--plum); padding: 0 8px; }
+
+/* forms */
+input, textarea, select {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; width: 100%;
+}
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+label { font-size: 14px; font-weight: 500; display: block; margin-bottom: 4px; }
+
+/* blocks */
+.card { background: var(--surface); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.muted { color: var(--muted); font-size: 14px; }
+.error { color: var(--red); font-size: 14px; }
+.pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--blush); color: var(--plum);
+}
+.pill.green { background: var(--green-soft); color: var(--green); }
+.pill.red { background: var(--red-soft); color: var(--red); }
+.pill.amber { background: var(--amber-soft); color: var(--amber); }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 600; }
+tr:last-child td { border-bottom: none; }

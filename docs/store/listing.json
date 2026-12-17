@@ -1,0 +1,30 @@
+{
+  "_comment": "Store texts. Limits are checked by scripts/check-store-texts.mjs. Google Play: title 30, short 80, full 4000. App Store: name 30, subtitle 30, promo 170, keywords 100, description 4000, whatsNew 4000.",
+  "uz": {
+    "title": "Taomly: uy taomlari",
+    "subtitle": "Mahalladan uy taomlari",
+    "short": "Qo‘shni oshpazlarning issiq uy taomlari: buyurtma bering, oling yoki yetkazing.",
+    "promo": "Samarqanddagi uy oshpazlaridan osh, manti, somsa va shirinliklar. Narxlar ochiq, naqd to‘lov, oshpaz bilan to‘g‘ridan-to‘g‘ri chat.",
+    "keywords": "uy taomi,osh,palov,manti,somsa,lag'mon,oshpaz,yetkazib berish,samarqand,ovqat buyurtma",
+    "full": "Taomly — mahallangizdagi uy oshpazlaridan issiq, yangi taom buyurtma qilish ilovasi.\n\nUy taomini sog‘indingizmi? Qo‘shni oshpazlar har kuni osh, manti, somsa, lag‘mon, sho‘rva va shirinliklar tayyorlaydi. Taomly ularni sizga yaqin qiladi.\n\nXARIDORLAR UCHUN\n• Yaqin atrofdagi taomlar — eng yaqini birinchi\n• Har bir taomning narxi, porsiyasi, tayyor bo‘lish vaqti va allergenlari ochiq ko‘rsatiladi\n• Olib ketish yoki yetkazib berish — o‘zingiz tanlaysiz\n• Oldindan buyurtma: juma oshi, bayram dasturxoni uchun\n• Buyurtma holati jonli: qabul qilindi, pishirilmoqda, tayyor\n• Oshpaz bilan chat va qo‘ng‘iroq\n• Haqiqiy xaridorlarning baho va sharhlari, rasmlar bilan\n• Sevimli oshxonalar va taomlar, bir bosishda qayta buyurtma\n• To‘lov: naqd pul (Click va Payme tez orada)\n\nOSHPAZLAR UCHUN\n• Uyda pishirgan taomingizni qo‘shnilaringizga soting\n• Taomni 1 daqiqada sotuvga qo‘ying: rasm, narx, porsiyalar soni\n• Yangi buyurtma kelsa, telefon ovoz chiqaradi\n• Haftalik jadval va ta’til rejimi\n• Daromad va komissiya hisobi doim ko‘z oldingizda\n• Har bir oshpaz administrator tomonidan tekshiriladi\n\nXAVFSIZLIK\n• Kirish faqat telefon raqami va SMS kod orqali\n• Oshpazning aniq manzili faqat buyurtma qabul qilingandan keyin ko‘rinadi\n• Shikoyat qilish, bloklash va muammolarni hal qilish xizmati\n• Hisobni ilovaning o‘zida o‘chirish mumkin\n\nTaomly hozircha Samarqandda ishlaydi. O‘zbek, rus va ingliz tillarida.",
+    "whatsNew": "Taomlyning birinchi versiyasi: uy taomlarini qidirish, buyurtma, chat, sharhlar va oshpaz paneli."
+  },
+  "ru": {
+    "title": "Taomly: домашняя еда",
+    "subtitle": "Домашняя еда от соседей",
+    "short": "Горячая домашняя еда от поваров по соседству: закажите, заберите или доставка.",
+    "promo": "Плов, манты, самса и сладости от домашних поваров Самарканда. Честные цены, оплата наличными, чат с поваром напрямую.",
+    "keywords": "домашняя еда,плов,манты,самса,лагман,повар,доставка,самарканд,заказ еды,узбекская кухня",
+    "full": "Taomly — приложение, чтобы заказать горячую свежую еду у домашних поваров по соседству.\n\nСкучаете по домашней еде? Соседи-повара каждый день готовят плов, манты, самсу, лагман, шурпу и сладости. Taomly помогает их найти.\n\nДЛЯ ПОКУПАТЕЛЕЙ\n• Блюда рядом с вами — ближайшие первыми\n• У каждого блюда видны цена, порция, время готовности и аллергены\n• Самовывоз или доставка — на ваш выбор\n• Предзаказ: пятничный плов, блюда к празднику\n• Статус заказа в реальном времени: принят, готовится, готов\n• Чат и звонок повару\n• Оценки и отзывы настоящих покупателей, с фото\n• Избранные кухни и блюда, повтор заказа в одно касание\n• Оплата: наличными (Click и Payme скоро)\n\nДЛЯ ПОВАРОВ\n• Продавайте домашнюю еду соседям\n• Выставьте блюдо за минуту: фото, цена, количество порций\n• Звуковой сигнал о новом заказе\n• Расписание на неделю и режим отпуска\n• Доход и комиссия всегда перед глазами\n• Каждого повара проверяет администратор\n\nБЕЗОПАСНОСТЬ\n• Вход только по номеру телефона и SMS-коду\n• Точный адрес повара виден только после принятия заказа\n• Жалобы, блокировка и разбор проблем с заказами\n• Аккаунт можно удалить прямо в приложении\n\nСейчас Taomly работает в Самарканде. На узбекском, русском и английском языках.",
+    "whatsNew": "Первая версия Taomly: поиск домашней еды, заказ, чат, отзывы и панель повара."
+  },
+  "en": {
+    "title": "Taomly: home cooking",
+    "subtitle": "Home food from neighbours",
+    "short": "Hot homemade food from cooks next door: order, pick up or get it delivered.",
+    "promo": "Plov, manti, somsa and sweets from home cooks in Samarkand. Clear prices, cash payment and a direct chat with the cook.",
+    "keywords": "home food,plov,manti,somsa,lagman,home cook,delivery,samarkand,food order,uzbek cuisine",
+    "full": "Taomly lets you order hot, fresh food from home cooks in your neighbourhood.\n\nMissing home cooking? Cooks next door make plov, manti, somsa, lagman, soups and sweets every day. Taomly brings them to you.\n\nFOR BUYERS\n• Dishes near you — the nearest first\n• Every dish shows its price, portion, ready time and allergens\n• Pick up or delivery — your choice\n• Pre-orders: Friday plov, food for celebrations\n• Live order status: accepted, cooking, ready\n• Chat with or call the cook\n• Ratings and reviews from real buyers, with photos\n• Favourite kitchens and dishes, reorder in one tap\n• Payment: cash (Click and Payme coming soon)\n\nFOR COOKS\n• Sell your home cooking to your neighbours\n• Put a dish on sale in a minute: photo, price, number of portions\n• A sound alert for every new order\n• Weekly schedule and vacation mode\n• Earnings and commission always in view\n• Every cook is checked by an administrator\n\nSAFETY\n• Sign in only with your phone number and an SMS code\n• A cook's exact address is shown only after they accept your order\n• Reporting, blocking and help with order problems\n• Delete your account right inside the app\n\nTaomly currently works in Samarkand, in Uzbek, Russian and English.",
+    "whatsNew": "The first version of Taomly: find home cooking, order, chat, reviews and the cook dashboard."
+  }
+}
