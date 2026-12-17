@@ -22,9 +22,6 @@ jobs:
   database:
     name: Migrations + pgTAP (RLS, money, deletion)
     runs-on: ubuntu-latest
-    env:
-      # Any value in the right format; only used by the local Supabase stack.
-      SEND_SMS_HOOK_SECRET: v1,whsec_Y2lfb25seV9ub3RfYV9yZWFsX3NlY3JldF8xMjM0NTY3OA==
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,5 +29,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The local Supabase stack needs an SMS hook secret in the right format: a random one is enough.
+      - run: echo "SEND_SMS_HOOK_SECRET=v1,whsec_$(openssl rand -base64 32)" >> "$GITHUB_ENV"
       - run: npx supabase start -x studio,imgproxy,logflare,vector,supavisor
       - run: npx supabase test db
