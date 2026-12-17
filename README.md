@@ -1,5 +1,7 @@
 # Taomly
 
+[![CI](https://github.com/mxmmdbxrz/taomly/actions/workflows/ci.yml/badge.svg)](https://github.com/mxmmdbxrz/taomly/actions/workflows/ci.yml)
+
 **Home-cooked food from your neighbours.** Taomly is a marketplace app for Samarkand,
 Uzbekistan: home cooks put their dishes on sale in batches ("20 portions of manti, ready on
 Friday at 12:00"), and people nearby order for pickup or delivery and pay in cash.
