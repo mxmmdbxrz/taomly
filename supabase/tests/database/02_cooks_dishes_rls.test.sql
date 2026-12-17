@@ -14,16 +14,20 @@ select tests.make_cook('pending', 'pending');
 select tests.make_cook('banned', 'approved');
 update profiles set is_banned = true where id = tests.id('banned');
 
+-- Only look at this test's cooks: the database may also hold demo (seed) kitchens.
+create temp table mine as select unnest(array[tests.id('approved'), tests.id('pending'), tests.id('banned')]) as id;
+grant select on mine to anon, authenticated;
+
 -- ── who sees which cooks ──
 select tests.login_anon();
-select is((select array_agg(id) from cooks), array[tests.id('approved')],
+select is((select array_agg(id) from cooks where id in (select id from mine)), array[tests.id('approved')],
   'visitors see only approved, not-banned cooks');
-select is((select count(*)::int from dishes), 1, 'visitors see only dishes of public cooks');
+select is((select count(*)::int from dishes where cook_id in (select id from mine)), 1, 'visitors see only dishes of public cooks');
 select is((select count(*)::int from cook_private), 0, 'visitors never see private cook addresses');
 reset role;
 
 select tests.login('buyer');
-select is((select count(*)::int from cooks), 1, 'buyers see only public cooks');
+select is((select count(*)::int from cooks where id in (select id from mine)), 1, 'buyers see only public cooks');
 select is((select count(*)::int from cook_private), 0, 'buyers never see private cook addresses');
 reset role;
 
@@ -69,7 +73,7 @@ select throws_ok(
 -- hidden dishes disappear for the public
 update dishes set is_hidden = true where cook_id = tests.id('approved');
 select tests.login_anon();
-select is((select count(*)::int from dishes), 0, 'hidden dishes are not public');
+select is((select count(*)::int from dishes where cook_id in (select id from mine)), 0, 'hidden dishes are not public');
 reset role;
 
 -- ── ID documents ──

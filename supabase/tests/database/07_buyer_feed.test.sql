@@ -51,7 +51,8 @@ select case
          when bt.order_deadline < now() then 'late'
          else 'good'
        end, bt.id
-from batches bt;
+from batches bt
+where bt.cook_id in (tests.id('near'), tests.id('far'), tests.id('pend'), tests.id('vac'));  -- not the demo (seed) batches
 
 -- ── home feed, as a visitor ──
 select tests.login_anon();

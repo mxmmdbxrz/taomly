@@ -68,7 +68,7 @@ select throws_ok($$ select admin_review_cook(tests.id('alisher'), false, '  ') $
   'rejecting needs a reason');
 select lives_ok($$ select admin_review_cook(tests.id('alisher'), false, 'ID photo is blurry') $$,
   'an admin can reject with a reason');
-select like(admin_get_phone(tests.id('alisher')), '+998%', 'admins can see a cook''s phone');
+select alike(admin_get_phone(tests.id('alisher')), '+998%', 'admins can see a cook''s phone');
 reset role;
 select is((select rejection_reason from cooks where id = tests.id('alisher')), 'ID photo is blurry',
   'the reason is stored for the cook to read');

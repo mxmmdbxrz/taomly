@@ -130,7 +130,7 @@ select transition_order((select id from v where k = 'o1'), 'ready');
 select throws_ok($$ select transition_order((select id from v where k = 'o1'), 'on_the_way') $$,
   'P0001', 'TRANSITION_NOT_ALLOWED', 'pickup orders skip "on the way"');
 select is((transition_order((select id from v where k = 'o1'), 'delivered')).status::text, 'delivered', 'handed over');
-select like((get_order_contact((select id from v where k = 'o1')) ->> 'phone'), '+998%', 'the cook sees the buyer''s phone');
+select alike((get_order_contact((select id from v where k = 'o1')) ->> 'phone'), '+998%', 'the cook sees the buyer''s phone');
 select is((my_earnings() -> 'today' ->> 'earnings')::int, 40504, 'earnings today = cook_earnings of delivered orders');
 select is((my_earnings() ->> 'balance')::int, -4501, 'a cash order leaves the cook owing the commission');
 reset role;
